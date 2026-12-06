@@ -51,13 +51,14 @@ export const Navbar = () => {
 
         {/* CTA Button */}
         <div className="hidden md:block">
-          <a href="#contact">
-            <Button size="sm">Contact Me</Button>
-          </a>
+          <Button href="#contact" size="sm">Contact Me</Button>
         </div>
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
+          aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMobileMenuOpen}
           className="md:hidden p-2 text-foreground cursor-pointer"
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
         >
@@ -83,9 +84,13 @@ export const Navbar = () => {
               </a>
             ))}
             <div className="pt-1">
-              <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button className="w-full">Contact Me</Button>
-              </a>
+              <Button
+                href="#contact"
+                className="w-full"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Contact Me
+              </Button>
             </div>
           </div>
         </div>

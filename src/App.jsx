@@ -5,6 +5,7 @@ import { CursorTrail } from "@/components/CursorTrail";
 import { StarField } from "@/components/StarField";
 import { ScrollUtils } from "@/components/ScrollUtils";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { lazy, Suspense, useState, useCallback } from "react";
 
 const About = lazy(() => import("@/sections/About").then(m => ({ default: m.About })));
@@ -13,6 +14,8 @@ const Projects = lazy(() => import("@/sections/Projects").then(m => ({ default: 
 const Experience = lazy(() => import("@/sections/Experience").then(m => ({ default: m.Experience })));
 const Testimonials = lazy(() => import("@/sections/Testimonials").then(m => ({ default: m.Testimonials })));
 const Contact = lazy(() => import("@/sections/Contact").then(m => ({ default: m.Contact })));
+
+const lazySections = [About, Skills, Projects, Experience, Testimonials, Contact];
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -27,14 +30,13 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <Suspense fallback={null}>
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Testimonials />
-          <Contact />
-        </Suspense>
+        {lazySections.map((Section, index) => (
+          <ErrorBoundary key={index}>
+            <Suspense fallback={null}>
+              <Section />
+            </Suspense>
+          </ErrorBoundary>
+        ))}
       </main>
       <Footer />
     </div>

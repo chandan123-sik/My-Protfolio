@@ -4,10 +4,14 @@ export function LoadingScreen({ onDone }) {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    // Start fade out after 5s
-    const fadeTimer = setTimeout(() => setFadeOut(true), 4000);
-    // Remove from DOM after fade completes
-    const doneTimer = setTimeout(() => onDone(), 5000);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      onDone();
+      return;
+    }
+
+    const fadeTimer = setTimeout(() => setFadeOut(true), 250);
+    const doneTimer = setTimeout(() => onDone(), 500);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
@@ -27,7 +31,7 @@ export function LoadingScreen({ onDone }) {
         justifyContent: "center",
         gap: "1.5rem",
         opacity: fadeOut ? 0 : 1,
-        transition: "opacity 0.5s ease",
+        transition: "opacity 0.25s ease",
         pointerEvents: fadeOut ? "none" : "all",
       }}
     >
@@ -73,8 +77,8 @@ export function LoadingScreen({ onDone }) {
       {/* Name */}
       <div style={{
         textAlign: "center",
-        animation: "loader-fade-up 0.6s ease both",
-        animationDelay: "0.2s",
+        animation: "loader-fade-up 0.4s ease both",
+        animationDelay: "0.05s",
       }}>
         <p style={{
           fontSize: "0.8rem",
@@ -93,15 +97,15 @@ export function LoadingScreen({ onDone }) {
         backgroundColor: "#1a2329",
         borderRadius: "999px",
         overflow: "hidden",
-        animation: "loader-fade-up 0.6s ease both",
-        animationDelay: "0.3s",
+        animation: "loader-fade-up 0.4s ease both",
+        animationDelay: "0.1s",
       }}>
         <div style={{
           height: "100%",
           backgroundColor: "#20b2a6",
           borderRadius: "999px",
           boxShadow: "0 0 8px #20b2a6",
-          animation: "loader-progress 4.8s ease forwards",
+          animation: "loader-progress 0.45s ease forwards",
         }} />
       </div>
     </div>

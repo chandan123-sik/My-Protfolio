@@ -7,6 +7,7 @@ import {
   Download,
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { lazy, Suspense, useMemo } from "react";
 
 const HolographicSphere = lazy(() =>
@@ -56,7 +57,8 @@ export const Hero = () => {
       <div className="absolute inset-0">
         <img
           src="/hero-bg.jpg"
-          alt="Hero image"
+          alt=""
+          aria-hidden="true"
           className="w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background" />
@@ -80,10 +82,10 @@ export const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-16 sm:pb-20 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-28 sm:pb-28 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
-          <div className="space-y-8 text-center lg:text-left">
+          <div className="min-w-0 space-y-8 text-center lg:text-left">
             <div className="animate-fade-in">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
@@ -114,32 +116,32 @@ export const Hero = () => {
 
             {/* CTAs */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 animate-fade-in animation-delay-300">
-              <a href="#contact">
-                <Button size="lg">
-                  Contact Me <ArrowRight className="w-5 h-5" />
-                </Button>
-              </a>
-              <a href="/Chandan_Sikarwar_Resume_pdf (1).pdf" download="Chandan_Sikarwar_Resume.pdf">
-                <AnimatedBorderButton>
-                  <Download className="w-5 h-5" />
-                  Download CV
-                </AnimatedBorderButton>
-              </a>
+              <Button href="#contact" size="lg">
+                Contact Me <ArrowRight className="w-5 h-5" />
+              </Button>
+              <AnimatedBorderButton
+                href="/Chandan_Sikarwar_Resume.pdf"
+                download="Chandan_Sikarwar_Resume.pdf"
+              >
+                <Download className="w-5 h-5" />
+                Download CV
+              </AnimatedBorderButton>
             </div>
 
             {/* Social Links */}
             <div className="flex items-center justify-center lg:justify-start gap-4 animate-fade-in animation-delay-400">
               <span className="text-sm text-muted-foreground">Follow me: </span>
               {[
-                { icon: Github, href: "https://github.com/chandan123-sik" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/chandan-sikarwar/" },
+                { icon: Github, href: "https://github.com/chandan123-sik", label: "GitHub" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/chandan-sikarwar/", label: "LinkedIn" },
               ].map((social, idx) => (
                 <a
                   key={idx}
                   href={social.href}
+                  aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
+                  className="w-11 h-11 flex items-center justify-center rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
                 >
                   {<social.icon className="w-5 h-5" />}
                 </a>
@@ -147,13 +149,15 @@ export const Hero = () => {
             </div>
           </div>
           {/* Right Column - 3D Holographic Sphere */}
-          <div className="animate-fade-in animation-delay-300 flex items-center justify-center">
-            <div className="relative w-full max-w-xs sm:max-w-sm lg:max-w-md" style={{ height: "240px" }}>
+          <div className="min-w-0 animate-fade-in animation-delay-300 flex items-center justify-center">
+            <div className="relative w-full max-w-[280px] sm:max-w-sm lg:max-w-md" style={{ height: "320px" }}>
               {/* Glow backdrop */}
               <div className="absolute inset-0 rounded-full bg-primary/10 blur-3xl animate-pulse pointer-events-none" />
-              <Suspense fallback={<div className="w-full h-full" />}>
-                <HolographicSphere />
-              </Suspense>
+              <ErrorBoundary fallback={<div className="w-full h-full" />}>
+                <Suspense fallback={<div className="w-full h-full" />}>
+                  <HolographicSphere />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           </div>
         </div>
@@ -186,8 +190,8 @@ export const Hero = () => {
       </div>
 
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
+        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 
+      animate-fade-in animation-delay-800 z-10"
       >
         <a
           href="#about"

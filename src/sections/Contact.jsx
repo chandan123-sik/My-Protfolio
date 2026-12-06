@@ -27,7 +27,7 @@ const contactInfo = [
     icon: MapPin,
     label: "Location",
     value: "Indore, Madhya Pradesh",
-    href: "#",
+    href: null,
   },
 ];
 
@@ -78,7 +78,8 @@ export const Contact = () => {
       console.error("EmailJS error:", err);
       setSubmitStatus({
         type: "error",
-        message: err.text || "Failed to send message. Please try again later.",
+        message:
+          err.text || err.message || "Failed to send message. Please try again later.",
       });
     } finally {
       setIsLoading(false);
@@ -109,8 +110,8 @@ export const Contact = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          <div className="glass p-6 md:p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300 relative z-10 bg-card/80 backdrop-blur-sm">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+          <div className="min-w-0 glass p-5 sm:p-6 md:p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300 relative z-10 bg-card/80 backdrop-blur-sm">
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
@@ -135,12 +136,13 @@ export const Contact = () => {
               <div>
                 <label
                   htmlFor="email"
-                  type="email"
                   className="block text-sm font-medium mb-2"
                 >
                   Email
                 </label>
                 <input
+                  id="email"
+                  type="email"
                   required
                   placeholder="your@email.com"
                   value={formData.email}
@@ -159,6 +161,7 @@ export const Contact = () => {
                   Message
                 </label>
                 <textarea
+                  id="message"
                   rows={5}
                   required
                   value={formData.message}
@@ -207,29 +210,44 @@ export const Contact = () => {
           </div>
 
           {/* Contact Info */}
-          <div className="space-y-6 animate-fade-in animation-delay-400 relative z-10">
+          <div className="min-w-0 space-y-6 animate-fade-in animation-delay-400 relative z-10">
             <div className="glass rounded-3xl p-5 md:p-8 bg-card/80 backdrop-blur-sm">
               <h3 className="text-xl font-semibold mb-4 md:mb-6">
                 Contact Information
               </h3>
               <div className="space-y-4">
-                {contactInfo.map((item, i) => (
-                  <a
-                    key={i}
-                    href={item.href}
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <item.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <div className="text-sm text-muted-foreground">
-                        {item.label}
+                {contactInfo.map((item, i) => {
+                  const content = (
+                    <>
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                        <item.icon className="w-5 h-5 text-primary" />
                       </div>
-                      <div className="font-medium">{item.value}</div>
+                      <div className="min-w-0">
+                        <div className="text-sm text-muted-foreground">
+                          {item.label}
+                        </div>
+                        <div className="font-medium break-all">{item.value}</div>
+                      </div>
+                    </>
+                  );
+
+                  return item.href ? (
+                    <a
+                      key={i}
+                      href={item.href}
+                      className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl hover:bg-surface transition-colors group"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div
+                      key={i}
+                      className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl group"
+                    >
+                      {content}
                     </div>
-                  </a>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

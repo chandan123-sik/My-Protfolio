@@ -7,7 +7,6 @@ import * as THREE from "three";
 function ScreenContent() {
   const cursorRef = useRef();
   const line1Ref = useRef();
-  const line2Ref = useRef();
 
   useFrame((state) => {
     // Cursor blink
@@ -19,10 +18,6 @@ function ScreenContent() {
     if (line1Ref.current) {
       const t = (state.clock.elapsedTime * 0.3) % 1;
       line1Ref.current.scale.x = Math.min(t * 3, 1);
-    }
-    if (line2Ref.current) {
-      const t = ((state.clock.elapsedTime * 0.3) + 0.3) % 1;
-      line2Ref.current.scale.x = Math.min(t * 3, 1);
     }
   });
 
@@ -115,7 +110,7 @@ function Monitor() {
 }
 
 // Orbiting tech badge (small floating pill)
-function TechBadge({ text, radius, speed, yOffset, startAngle }) {
+function TechBadge({ radius, speed, yOffset, startAngle }) {
   const ref = useRef();
   useFrame((state) => {
     if (ref.current) {

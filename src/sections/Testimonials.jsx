@@ -38,6 +38,7 @@ const testimonials = [
 
 export const Testimonials = () => {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const next = () => {
     setActiveIdx((prev) => (prev + 1) % testimonials.length);
@@ -50,11 +51,12 @@ export const Testimonials = () => {
   };
 
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % testimonials.length);
-    }, 3000);
+    }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [activeIdx, isPaused]);
   return (
     <section id="testimonials" className="py-16 md:py-32 relative overflow-hidden">
       <div
@@ -94,8 +96,14 @@ export const Testimonials = () => {
         </div>
 
         {/* Testimonial Carousel */}
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
+        <div
+          className="max-w-4xl mx-auto"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={() => setIsPaused(false)}
+        >
+          <div className="relative" aria-live="polite">
             {/* Main Testimonial */}
             <div className="glass p-8 rounded-3xl md:p-12 glow-border animate-fade-in animation-delay-200">
               <div className="absolute -top-4 left-8 w-12 h-12 rounded-full bg-primary flex items-center justify-center">
@@ -110,6 +118,7 @@ export const Testimonials = () => {
                 <img
                   src={testimonials[activeIdx].avatar}
                   alt={testimonials[activeIdx].author}
+                  loading="lazy"
                   className="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20"
                 />
                 <div>
@@ -126,6 +135,8 @@ export const Testimonials = () => {
             {/* Testimonials Navigation */}
             <div className="flex items-center justify-center gap-4 mt-8">
               <button
+                type="button"
+                aria-label="Previous testimonial"
                 className="p-3 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
                 onClick={previous}
               >
@@ -135,6 +146,10 @@ export const Testimonials = () => {
               <div className="flex gap-2">
                 {testimonials.map((_, idx) => (
                   <button
+                    key={idx}
+                    type="button"
+                    aria-label={`Go to testimonial ${idx + 1}`}
+                    aria-current={idx === activeIdx ? "true" : undefined}
                     onClick={() => setActiveIdx(idx)}
                     className={`w-2 h-2 rounded-full transition-all duration-300 ${
                       idx === activeIdx
@@ -146,6 +161,8 @@ export const Testimonials = () => {
               </div>
 
               <button
+                type="button"
+                aria-label="Next testimonial"
                 onClick={next}
                 className="p-3 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
               >

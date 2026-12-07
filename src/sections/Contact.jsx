@@ -86,7 +86,7 @@ export const Contact = () => {
     }
   };
   return (
-    <section id="contact" className="py-16 md:py-32 relative overflow-hidden">
+    <section id="contact" className="py-10 md:py-14 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
@@ -94,7 +94,7 @@ export const Contact = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
             Get In Touch
           </span>
@@ -258,11 +258,10 @@ export const Contact = () => {
                 <span className="font-medium">Currently Available</span>
               </div>
               <p className="text-muted-foreground text-sm">
-                I'm currently seeking opportunities to grow as a MERN Stack
-                Developer and work on impactful real-world projects. Whether
-                it's a full-time role, internship, or freelance project, I'm
-                always excited to collaborate, learn, and build modern web
-                applications.
+                I'm currently working as a Full Stack Developer, and I'm open
+                to exciting new opportunities and freelance projects. I'm
+                always eager to collaborate, solve challenging problems, and
+                build scalable, modern web applications.
               </p>
             </div>
           </div>

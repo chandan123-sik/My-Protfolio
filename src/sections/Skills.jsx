@@ -5,6 +5,7 @@ const skillCategories = [
     title: "Frontend",
     skills: [
       { name: "React.js", level: 80 },
+      { name: "Next.js", level: 80 },
       { name: "JavaScript", level: 90 },
       { name: "HTML & CSS", level: 90 },
     ],
@@ -16,12 +17,17 @@ const skillCategories = [
       { name: "Express.js", level: 90 },
       { name: "REST API", level: 90 },
       { name: "Socket.IO", level: 90 },
+      { name: "BullMQ", level: 80 },
+      { name: "Cron Jobs", level: 80 },
     ],
   },
   {
     title: "Database & Tools",
     skills: [
       { name: "MongoDB", level: 80 },
+      { name: "PostgreSQL", level: 80 },
+      { name: "Redis", level: 80 },
+      { name: "Docker", level: 80 },
       { name: "Git & GitHub", level: 90 },
       { name: "Cloudinary", level: 90 },
       { name: "Postman", level: 80 },
@@ -74,12 +80,12 @@ export const Skills = () => {
   }, []);
 
   return (
-    <section id="skills" className="py-16 md:py-32 relative overflow-hidden" ref={sectionRef}>
+    <section id="skills" className="py-10 md:py-14 relative overflow-hidden" ref={sectionRef}>
       <div className="absolute top-1/3 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
             What I Know
           </span>

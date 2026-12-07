@@ -29,6 +29,10 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  section[id] {
+    scroll-margin-top: 1.5rem;
+  }
+
   button {
     cursor: pointer;
   }
@@ -141,7 +145,7 @@
   }
 
   .animate-marquee {
-    animation: marquee 28s linear infinite;
+    animation: marquee 24s linear infinite;
   }
 
   .animate-marquee:hover {

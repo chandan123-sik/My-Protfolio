@@ -8,13 +8,36 @@ const experiences = [
       "Collaborated using GitHub-based version control and deployment workflows, improving development productivity and code maintainability.",
     ],
     technologies: ["React", "NodeJS", "Express", "MongoDB"],
+    current: false,
+  },
+  {
+    period: "July 2026 — Present",
+    role: "Associate Software Engineer",
+    company: "Solvebyte",
+    location: "Indore, M.P",
+    description: [
+      "Develop and maintain features for a production iGaming platform with Admin and Player applications, working across Next.js frontends and Node.js backend services.",
+      "Own end-to-end delivery of Gamification and Bonus features, from API development and PostgreSQL data handling to unit testing and bug fixes.",
+      "Debug REST APIs and BullMQ queue workers, verifying data with PostgreSQL and Redis.",
+      "Run and manage local and shared services with Docker, and collaborate with the team using Git, code reviews, and task-tracking workflows.",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Docker",
+    ],
     current: true,
   },
 ];
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-16 md:py-32 relative overflow-hidden">
+    <section id="experience" className="py-10 md:py-14 relative overflow-hidden">
       <div
         className="absolute top-1/2 left-1/4 w-96
        h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
@@ -22,7 +45,7 @@ export const Experience = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 md:mb-16">
+        <div className="max-w-3xl mb-8 md:mb-10">
           <span
             className="text-secondary-foreground text-sm
            font-medium tracking-wider uppercase animate-fade-in"
@@ -82,7 +105,10 @@ export const Experience = () => {
                       {exp.period}
                     </span>
                     <h3 className="text-xl font-semibold mt-2">{exp.role}</h3>
-                    <p className="text-muted-foreground">{exp.company}</p>
+                    <p className="text-muted-foreground">
+                      {exp.company}
+                      {exp.location ? ` · ${exp.location}` : ""}
+                    </p>
                     <ul className="text-sm text-muted-foreground mt-4 space-y-2 text-left">
                       {exp.description.map((point, i) => (
                         <li key={i} className="flex items-start gap-2">

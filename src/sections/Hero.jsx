@@ -18,12 +18,16 @@ const skills = [
   "HTML",
   "CSS",
   "JavaScript",
-  "React",
+  "React.js",
+  "Next.js",
   "Node.js",
   "Express",
   "MongoDB",
   "Mongoose",
+  "PostgreSQL",
   "Redis",
+  "BullMQ",
+  "Sequelize",
   "Vercel",
   "Render",
   "Netlify",
@@ -39,6 +43,8 @@ const skills = [
   "Data Structure and Algorithm",
   "Cloudinary",
   "POSTMAN",
+  "Docker",
+  "Lazy Loading"
 ];
 
 export const Hero = () => {
@@ -82,7 +88,7 @@ export const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-28 sm:pb-28 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-24 sm:pb-24 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="min-w-0 space-y-8 text-center lg:text-left">
@@ -120,7 +126,7 @@ export const Hero = () => {
                 Contact Me <ArrowRight className="w-5 h-5" />
               </Button>
               <AnimatedBorderButton
-                href="/Chandan_Sikarwar_Resume.pdf"
+                href="/Chandan_Sikarwar_Resume1_pdf%20(2).pdf"
                 download="Chandan_Sikarwar_Resume.pdf"
               >
                 <Download className="w-5 h-5" />
@@ -163,7 +169,7 @@ export const Hero = () => {
         </div>
 
         {/* Skills Section */}
-        <div className="mt-20 animate-fade-in animation-delay-600">
+        <div className="mt-12 md:mt-16 animate-fade-in animation-delay-600">
           <p className="text-sm text-muted-foreground mb-6 text-center">
             Technologies I work with
           </p>
@@ -176,10 +182,10 @@ export const Hero = () => {
               className="absolute right-0 top-0 bottom-0 w-32
              bg-gradient-to-l from-background to-transparent z-10"
             />
-            <div className="flex animate-marquee">
+            <div className="flex w-max animate-marquee">
               {[...skills, ...skills].map((skill, idx) => (
                 <div key={idx} className="flex-shrink-0 px-8 py-4">
-                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors whitespace-nowrap">
                     {skill}
                   </span>
                 </div>
